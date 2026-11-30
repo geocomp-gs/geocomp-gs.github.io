@@ -9,10 +9,11 @@
   <title>GeoComp-GS: Generalizing Beyond Training Views in LiDAR-Augmented Gaussian Splatting via Geometry-Aware Compositing Perturbations</title>
   <link rel="icon" href="assets/images/geocomp-gs-symbol.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/site.css?v=d685da06">
+  <link rel="stylesheet" href="assets/site.css?v=fd2affc2">
   <script src="assets/contents.js?v=867bb912" defer></script>
   <script src="assets/comparison.js" defer></script>
-  <script src="assets/site.js?v=751b8685" defer></script>
+  <script src="assets/site.js?v=3f6aaa7f" defer></script>
+  <script src="assets/clip-player.js?v=49d0d376" defer></script>
 </head>
 <body id="top">
   <a class="skip" href="#main">Skip to content</a>
@@ -36,7 +37,7 @@
       <p class="authors"><!-- Anonymous authors --></p>
       <nav class="resources" aria-label="Project resources">
         <a href="paper.html"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#paper"/></svg>Paper</a>
-        <a href="media/project-film.mp4?v=249976fd"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#play"/></svg>Video</a>
+        <a href="video.html"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#play"/></svg>Video</a>
         <a href="repository.html"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#git"/></svg>GitHub</a>
         <a href="dataset.html"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#data"/></svg>Dataset</a>
       </nav>
@@ -107,7 +108,10 @@
           <h3 id="cop-title"><span class="section-number">II.A.</span> Compositing Order Perturbation <span>(COP)</span></h3>
           <div class="method-rows">
             <figure>
-              <video controls muted loop playsinline preload="none" width="1716" height="886" poster="assets/images/cop-mechanism.webp" src="media/cop-mechanism.mp4" aria-label="Perturbation of Gaussian sorting depths during training"></video>
+              <a class="clip-player" href="media/cop-mechanism.mp4">
+                <video muted loop playsinline preload="none" width="1716" height="886" poster="assets/images/cop-mechanism.webp" aria-label="Perturbation of Gaussian sorting depths during training"></video>
+                <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#play"/></svg>
+              </a>
               <figcaption>
                 During training, COP perturbs the sorting depths of overlapping Gaussians within their projected depth extents.
                 Compositing the trailing <strong class="caption-green">green</strong> primitive ahead of the <strong class="caption-purple">purple</strong> one increases its blending weight.
@@ -115,7 +119,10 @@
               </figcaption>
             </figure>
             <figure>
-              <video controls muted loop playsinline preload="none" width="1832" height="720" poster="assets/images/cop-effect.webp" src="media/cop-effect.mp4" aria-label="Shop sign rendered without COP on the left and with COP on the right"></video>
+              <a class="clip-player" href="media/cop-effect.mp4">
+                <video muted loop playsinline preload="none" width="1832" height="720" poster="assets/images/cop-effect.webp" aria-label="Shop sign rendered without COP on the left and with COP on the right"></video>
+                <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#play"/></svg>
+              </a>
               <figcaption>
                 The two renderings follow the same trajectory through the CBD_01 scene. In the extrapolated view, the outlines mark corresponding regions on the shop sign.
                 <strong>Without COP</strong> (left), changes in compositing order blur the fine strokes of the lettering.
@@ -128,7 +135,10 @@
           <h3 id="cct-title"><span class="section-number">II.B.</span> Compositing Contributor Truncation <span>(CCT)</span></h3>
           <div class="method-rows">
             <figure>
-              <video controls muted loop playsinline preload="none" width="1716" height="886" poster="assets/images/cct-mechanism.webp?v=f70cf7f5" src="media/cct-mechanism.mp4?v=8c97871f" aria-label="Truncation of occluded ray contributors during training"></video>
+              <a class="clip-player" href="media/cct-mechanism.mp4?v=8c97871f">
+                <video muted loop playsinline preload="none" width="1716" height="886" poster="assets/images/cct-mechanism.webp?v=f70cf7f5" aria-label="Truncation of occluded ray contributors during training"></video>
+                <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#play"/></svg>
+              </a>
               <figcaption>
                 CCT samples a residual transmittance threshold during training and truncates ray contributors beyond a geometry-aware depth margin.
                 When too little opacity has accumulated in the <strong class="caption-yellow">yellow</strong> foreground, the rendered pixel appears <strong class="caption-gray">gray</strong>.
@@ -136,7 +146,10 @@
               </figcaption>
             </figure>
             <figure>
-              <video controls muted loop playsinline preload="none" width="1832" height="720" poster="assets/images/cct-effect.webp" src="media/cct-effect.mp4?v=43956ada" aria-label="Car door rendered without CCT on the left and with CCT on the right"></video>
+              <a class="clip-player" href="media/cct-effect.mp4?v=43956ada">
+                <video muted loop playsinline preload="none" width="1832" height="720" poster="assets/images/cct-effect.webp" aria-label="Car door rendered without CCT on the left and with CCT on the right"></video>
+                <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#play"/></svg>
+              </a>
               <figcaption>
                 Both renderings follow the same trajectory through the CBD_01 scene. The red outlines mark the car door in the extrapolated view.
                 <strong>Without CCT</strong> (left), a dark patch below the door handle shows where background color leaks through.

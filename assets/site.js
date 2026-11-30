@@ -57,13 +57,19 @@ function enableMousePan(scroller, canStart, afterPan) {
 
 enableMousePan(pageRoot, (target) => {
   if (!pageRoot.hasAttribute('data-page-clipped')) return false;
-  if (target.closest('[role="slider"], video[controls], button:not(.choose-slide), select, input, textarea, [contenteditable]')) return false;
+  if (target.closest('[role="slider"], button:not(.choose-slide), select, input, textarea, [contenteditable]')) return false;
   if (target.closest('.gallery-track, .page-contents') || target.matches('img')) return true;
   return !target.closest('a, h1, h2, h3, p, figcaption, li');
 });
 
+function loadVideoPoster(video) {
+  const poster = video.dataset.src.replace(/^media\//, 'assets/images/').replace(/\.mp4(?=\?|$)/, '.webp');
+  if (video.getAttribute('poster') !== poster) video.poster = poster;
+}
+
 function loadVideo(video) {
   if (video.getAttribute('src') === video.dataset.src) return;
+  loadVideoPoster(video);
   video.preload = 'auto';
   video.src = video.dataset.src;
 }
@@ -117,7 +123,7 @@ function mountGallery(gallery) {
   let wantsPlay = !reducedMotion.matches;
   const lastTimes = new Map();
 
-  function updatePlayback() {
+  function updatePlayback(userInitiatedPlay = false) {
     const onScreen = visible && !document.hidden;
     if (onScreen) {
       videos.forEach((video) => {
@@ -176,16 +182,23 @@ function mountGallery(gallery) {
     }
     if (ready && !failed) videos.forEach((video) => lastTimes.set(video, video.currentTime));
     if (comparison) comparison.ready(ready && !failed);
-    if (!onScreen || !wantsPlay || failed || !ready || videos.some((video) => video.readyState < video.HAVE_FUTURE_DATA)) {
+    if (!onScreen || !wantsPlay || failed || videos.some((video) => video.seeking)) {
       videos.forEach((video) => video.pause());
       return;
     }
+    // iOS may stop at metadata until play() asks it to decode the first frame.
+    const buffering = videos.some((video) => video.readyState < video.HAVE_FUTURE_DATA);
     videos.forEach((video) => {
+      if (buffering && !userInitiatedPlay && video.readyState >= video.HAVE_FUTURE_DATA) {
+        video.pause();
+        return;
+      }
       if (!video.paused) return;
+      const source = video.dataset.src;
       video.play().then(() => {
         if (!videos.includes(video) || !wantsPlay || !visible || document.hidden) video.pause();
       }).catch((error) => {
-        if (error.name === 'AbortError' || !videos.includes(video)) return;
+        if (error.name === 'AbortError' || !videos.includes(video) || video.dataset.src !== source) return;
         wantsPlay = false;
         updatePlayback();
       });
@@ -209,17 +222,10 @@ function mountGallery(gallery) {
   const previews = playButton ? new IntersectionObserver((entries) => {
     for (const entry of entries) {
       if (!entry.isIntersecting) continue;
-      loadVideo(entry.target.querySelector('video'));
+      entry.target.querySelectorAll('video[data-src]').forEach(loadVideoPoster);
       previews.unobserve(entry.target);
     }
   }, { rootMargin: '320px 0px' }) : null;
-  const incomingRows = playButton ? new IntersectionObserver((entries) => {
-    for (const entry of entries) {
-      if (!entry.isIntersecting) continue;
-      entry.target.querySelectorAll('.render-panels video').forEach(loadVideo);
-      incomingRows.unobserve(entry.target);
-    }
-  }) : null;
   items.forEach((item) => {
     item.firstElementChild.inert = true;
     const choose = document.createElement('button');
@@ -229,7 +235,6 @@ function mountGallery(gallery) {
     choose.setAttribute('aria-label', `Center ${item.dataset.name}`);
     item.append(choose);
     previews?.observe(item);
-    if (item.querySelector('.render-panels')) incomingRows?.observe(item);
   });
 
   function select(slide) {
@@ -334,7 +339,7 @@ function mountGallery(gallery) {
     const failed = videos.filter((video) => video.error);
     wantsPlay = failed.length > 0 || !wantsPlay;
     failed.forEach((video) => video.load());
-    updatePlayback();
+    updatePlayback(wantsPlay);
   });
   for (const type of ['loadeddata', 'canplay', 'seeking', 'seeked', 'waiting', 'timeupdate', 'error']) {
     track.addEventListener(type, (event) => { if (videos.includes(event.target)) updatePlayback(); }, true);
@@ -343,26 +348,8 @@ function mountGallery(gallery) {
     visible = entry.isIntersecting;
     updatePlayback();
   }).observe(track);
-  document.addEventListener('visibilitychange', updatePlayback);
+  document.addEventListener('visibilitychange', () => updatePlayback());
   reducedMotion.addEventListener('change', () => { wantsPlay = !reducedMotion.matches; updatePlayback(); });
 }
 
 document.querySelectorAll('.gallery').forEach(mountGallery);
-
-document.querySelectorAll('.mechanism video').forEach((clip) => {
-  let visible = false;
-  let wantsPlay = !reducedMotion.matches;
-  function update() {
-    if (!visible || document.hidden || !wantsPlay) clip.pause();
-    else clip.play().catch(() => {}); // The native play control remains available.
-  }
-  new IntersectionObserver(([entry]) => {
-    visible = entry.isIntersecting;
-    if (visible) clip.preload = 'auto';
-    update();
-  }, { threshold: 0.2 }).observe(clip);
-  clip.addEventListener('play', () => { wantsPlay = true; });
-  clip.addEventListener('pause', () => { if (visible && !document.hidden) wantsPlay = false; });
-  document.addEventListener('visibilitychange', update);
-  reducedMotion.addEventListener('change', () => { wantsPlay = !reducedMotion.matches; update(); });
-});
