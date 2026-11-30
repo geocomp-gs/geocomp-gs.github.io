@@ -11,7 +11,8 @@ document.querySelectorAll('a.clip-player').forEach((link) => {
   button.append(video, icon);
   link.replaceWith(button);
 
-  let wantsPlay = false;
+  let wantsPlay = Boolean(button.closest('[data-autoplay]'))
+    && !matchMedia('(prefers-reduced-motion: reduce)').matches;
   let visible = false;
 
   function showState() {
@@ -23,7 +24,7 @@ document.querySelectorAll('a.clip-player').forEach((link) => {
   }
 
   function play() {
-    // Request the first frame directly from the tap, even if iOS has no metadata yet.
+    // iOS may wait at metadata until play() requests the first frame.
     if (!video.hasAttribute('src')) video.src = source;
     else if (video.error) video.load();
     video.play().catch((error) => {
