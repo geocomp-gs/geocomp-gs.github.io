@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="GeoComp-GS improves novel-view rendering in LiDAR-augmented Gaussian splatting through geometry-aware compositing perturbations.">
+  <title>GeoComp-GS: Generalizing Beyond Training Views in LiDAR-Augmented Gaussian Splatting via Geometry-Aware Compositing Perturbations</title>
+  <link rel="icon" href="assets/images/geocomp-gs-symbol.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/site.css?v=2e3b31bd">
+  <script src="assets/contents.js?v=867bb912" defer></script>
+  <script src="assets/comparison.js" defer></script>
+  <script src="assets/site.js?v=751b8685" defer></script>
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <nav class="page-contents" aria-label="Table of contents">
+    <ol>
+      <li><a href="#teaser-title"><span><small>I</small> Overview</span></a></li>
+      <li><a href="#method"><span><small>II</small> Methodology</span></a>
+        <ol>
+          <li><a href="#cop-title"><span><small>II.A</small> COP</span></a></li>
+          <li><a href="#cct-title"><span><small>II.B</small> CCT</span></a></li>
+        </ol>
+      </li>
+      <li><a href="#public-sequences"><span><small>III</small> Reconstruction Experiment</span></a></li>
+      <li><a href="#data"><span><small>IV</small> Custom Dataset</span></a></li>
+      <li><a href="#building-renderings"><span><small>V</small> NVS Experiment</span></a></li>
+    </ol>
+  </nav>
+  <main id="main" class="paper-page">
+    <header class="paper-header">
+      <h1><img class="wordmark" src="assets/images/geocomp-gs.svg" width="896" height="172" alt=""><span class="sr-only">GeoComp-GS: </span><span class="paper-title">Generalizing Beyond Training Views in LiDAR-Augmented Gaussian Splatting via Geometry-Aware Compositing Perturbations</span></h1>
+      <p class="authors"><!-- Anonymous authors --></p>
+      <nav class="resources" aria-label="Project resources">
+        <a href="paper.html"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#paper"/></svg>Paper</a>
+        <a href="media/project-film.mp4?v=249976fd"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#play"/></svg>Video</a>
+        <a href="repository.html"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#git"/></svg>GitHub</a>
+        <a href="dataset.html"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#data"/></svg>Dataset</a>
+      </nav>
+    </header>
+
+    <section class="teaser" aria-labelledby="teaser-title">
+      <h2 id="teaser-title"><span class="section-number">I.</span> Overview</h2>
+      <p class="figure-caption section-intro">
+        Although LiDAR-augmented Gaussian Splatting improves geometric consistency, alpha compositing remains susceptible to overfitting training views.
+        When the viewpoint shifts, reordering among overlapping primitives corrupts color blending and causes blurring, while insufficient foreground opacity accumulation exposes background colors as leakage artifacts.
+        To address these artifacts while retaining the efficiency of standard Gaussian rasterization, we propose <strong>GeoComp-GS</strong>, which introduces two training-time Geometry-Aware Compositing Perturbations.
+      </p>
+      <p class="figure-caption section-intro">
+        <strong>Compositing Order Perturbation (COP)</strong> stochastically perturbs primitive sorting depths within their geometry-aware depth extents to diversify the compositing order of overlapping primitives and mitigate <strong class="artifact-term"><img src="assets/images/exp0/blur.webp" alt="">order-induced blurring</strong>.
+      </p>
+      <p class="figure-caption section-intro">
+        <strong>Compositing Contributor Truncation (CCT)</strong> stochastically truncates trailing ray contributors beyond a geometry-aware depth margin, promoting foreground opacity toward saturation to suppress <strong class="artifact-term"><img src="assets/images/exp0/leakage.webp" alt="">background leakage</strong>.
+      </p>
+      <div class="teaser-layout">
+        <figure class="reconstruction">
+          <div class="scene-frame">
+            <div class="scene-photo">
+              <img class="scene-image" src="assets/images/cbd-camera-poses.webp" width="1200" height="810" fetchpriority="high" alt="CBD 01 shopfront and parked car. Cyan camera frusta trace the training views. Two pink cameras point toward the shop sign and the car door marked in red.">
+              <span class="view-note novel-view">Novel view</span>
+            </div>
+          </div>
+          <figcaption class="view-note training-view">Training view</figcaption>
+        </figure>
+        <div class="effects">
+          <div class="effect-pair shop-pair" role="group" aria-label="Shop sign, compositing order perturbation">
+            <figure class="detail">
+              <img class="detail-image" src="assets/images/cop-without.webp" width="576" height="512" alt="Blurred strokes on the orange shop sign inside the dashed outline.">
+              <figcaption><span class="condition">Without COP</span><span class="finding"><img src="assets/images/exp0/blur.webp" alt="">Blurring artifact</span></figcaption>
+            </figure>
+            <svg class="effect-arrow" viewBox="0 0 32 20" aria-hidden="true"><use href="assets/icons.svg#comparison-arrow"/></svg>
+            <figure class="detail">
+              <img class="detail-image" src="assets/images/cop-with.webp" width="576" height="512" alt="The same lettering has distinct strokes inside the dashed outline.">
+              <figcaption><span class="condition">With COP</span><span class="finding"><img src="assets/images/exp0/mitigated.webp" alt="">Blur mitigated</span></figcaption>
+            </figure>
+          </div>
+          <div class="effect-pair door-pair" role="group" aria-label="Car door, compositing contributor truncation">
+            <figure class="detail">
+              <img class="detail-image" src="assets/images/cct-without.webp" width="864" height="720" alt="Background detail shows through the white car door. The dashed outline includes the lower door panel and sill.">
+              <figcaption><span class="condition">Without CCT</span><span class="finding"><img src="assets/images/exp0/leakage.webp" alt="">Background leakage</span></figcaption>
+            </figure>
+            <svg class="effect-arrow" viewBox="0 0 32 20" aria-hidden="true"><use href="assets/icons.svg#comparison-arrow"/></svg>
+            <figure class="detail">
+              <img class="detail-image" src="assets/images/cct-with.webp" width="864" height="720" alt="The same door remains opaque down to its lower edge inside the dashed outline.">
+              <figcaption><span class="condition">With CCT</span><span class="finding"><img src="assets/images/exp0/mitigated.webp" alt="">Leakage mitigated</span></figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="paper-section" id="method" aria-labelledby="method-title">
+      <h2 id="method-title"><span class="section-number">II.</span> Methodology</h2>
+      <p class="figure-caption section-intro">
+        GeoComp-GS introduces two geometry-aware compositing perturbations during training.
+        <strong>Compositing Order Perturbation (COP)</strong> injects geometry-bounded depth noise to diversify the compositing order of overlapping Gaussian primitives, mitigating order-induced blurring in novel views.
+        <strong>Compositing Contributor Truncation (CCT)</strong> stochastically truncates per-ray contributors to promote foreground opacity saturation and suppress background leakage.
+      </p>
+      <figure class="paper-figure" id="compositing-figure">
+        <a href="assets/images/compositing-diagram.webp" aria-label="Open the full-resolution compositing diagram"><img src="assets/images/compositing-diagram.webp" width="1920" height="512" loading="lazy" alt="The central ray diagram shows standard alpha compositing. The left and right panels show depth order perturbation and contributor truncation, with their training schedules and gradient paths."></a>
+      </figure>
+      <div class="mechanisms">
+        <section class="mechanism" aria-labelledby="cop-title">
+          <h3 id="cop-title"><span class="section-number">II.A.</span> Compositing Order Perturbation <span>(COP)</span></h3>
+          <div class="method-rows">
+            <figure>
+              <video controls muted loop playsinline preload="none" width="1716" height="886" poster="assets/images/cop-mechanism.webp" src="media/cop-mechanism.mp4" aria-label="Perturbation of Gaussian sorting depths during training"></video>
+              <figcaption>
+                During training, COP perturbs the sorting depths of overlapping Gaussians within their projected depth extents.
+                Compositing the trailing <strong class="caption-green">green</strong> primitive ahead of the <strong class="caption-purple">purple</strong> one increases its blending weight.
+                The discrepancy with the observed <strong class="caption-purple">purple</strong> pixel produces a stronger photometric gradient on the <strong class="caption-green">green</strong> primitive, reducing its contribution along the ray and alleviating order-induced blurring in novel views.
+              </figcaption>
+            </figure>
+            <figure>
+              <video controls muted loop playsinline preload="none" width="1832" height="720" poster="assets/images/cop-effect.webp" src="media/cop-effect.mp4" aria-label="Shop sign rendered without COP on the left and with COP on the right"></video>
+              <figcaption>
+                The two renderings follow the same trajectory through the CBD_01 scene. In the extrapolated view, the outlines mark corresponding regions on the shop sign.
+                <strong>Without COP</strong> (left), changes in compositing order blur the fine strokes of the lettering.
+                <strong>With COP</strong> (right), the narrow gaps between those strokes remain visible.
+              </figcaption>
+            </figure>
+          </div>
+        </section>
+        <section class="mechanism" aria-labelledby="cct-title">
+          <h3 id="cct-title"><span class="section-number">II.B.</span> Compositing Contributor Truncation <span>(CCT)</span></h3>
+          <div class="method-rows">
+            <figure>
+              <video controls muted loop playsinline preload="none" width="1716" height="886" poster="assets/images/cct-mechanism.webp?v=f70cf7f5" src="media/cct-mechanism.mp4?v=8c97871f" aria-label="Truncation of occluded ray contributors during training"></video>
+              <figcaption>
+                CCT samples a residual transmittance threshold during training and truncates ray contributors beyond a geometry-aware depth margin.
+                When too little opacity has accumulated in the <strong class="caption-yellow">yellow</strong> foreground, the rendered pixel appears <strong class="caption-gray">gray</strong>.
+                The photometric error relative to the observed <strong class="caption-yellow">yellow</strong> pixel drives foreground opacity toward saturation and suppresses background leakage in novel views.
+              </figcaption>
+            </figure>
+            <figure>
+              <video controls muted loop playsinline preload="none" width="1832" height="720" poster="assets/images/cct-effect.webp" src="media/cct-effect.mp4?v=43956ada" aria-label="Car door rendered without CCT on the left and with CCT on the right"></video>
+              <figcaption>
+                Both renderings follow the same trajectory through the CBD_01 scene. The red outlines mark the car door in the extrapolated view.
+                <strong>Without CCT</strong> (left), a dark patch below the door handle shows where background color leaks through.
+                <strong>With CCT</strong> (right), the door remains opaque from the handle to its lower edge.
+              </figcaption>
+            </figure>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <section class="paper-section gallery public-gallery" id="public-sequences" aria-labelledby="public-title" aria-roledescription="carousel">
+      <h2 id="public-title"><span class="section-number">III.</span> Rendering compression on the public fast level2 data set.</h2>
+      <p class="figure-caption gallery-caption">We compare GeoComp-GS with representative baselines at the same poses along a path away from the training views.</p>
+      <div class="comparison-view">
+        <label class="method-picker">
+          <select aria-label="Baseline method" aria-controls="public-track">
+            <option value="gssdf">GS-SDF</option>
+            <option value="stopthepop">StopThePop*</option>
+            <option value="2dgs">2DGS</option>
+            <option value="3dgs">3DGS</option>
+          </select>
+          <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#chevron"/></svg>
+        </label>
+        <span class="ours-name">GeoComp-GS</span>
+        <div class="gallery-track" id="public-track" tabindex="0" aria-label="FAST-LIVO2 sequences">
+          <figure class="slide" data-name="HKU Main Building" data-scene="hku-main-building" aria-current="true">
+            <div class="wipe-stage"><video class="ours" data-src="media/public-view/hku-main-building/gcgs.mp4" muted loop playsinline preload="none" aria-label="GeoComp-GS rendering of HKU Main Building"></video></div>
+          </figure>
+          <figure class="slide" data-name="Retail Street" data-scene="retail-street">
+            <div class="wipe-stage"><video class="ours" data-src="media/public-view/retail-street/gcgs.mp4" muted loop playsinline preload="none" aria-label="GeoComp-GS rendering of Retail Street"></video></div>
+          </figure>
+          <figure class="slide" data-name="SYSU 01" data-scene="sysu-01">
+            <div class="wipe-stage"><video class="ours" data-src="media/public-view/sysu-01/gcgs.mp4" muted loop playsinline preload="none" aria-label="GeoComp-GS rendering of SYSU 01"></video></div>
+          </figure>
+        </div>
+      </div>
+      <template class="wipe-tools">
+        <div class="baseline-layer"><video class="baseline" muted loop playsinline preload="none" aria-label="Baseline rendering"></video></div>
+        <span class="wipe-handle" role="slider" tabindex="0" aria-label="Video comparison divider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><svg class="icon wipe-grip" aria-hidden="true"><use href="assets/icons.svg?v=eff4b131#compare"/></svg></span>
+      </template>
+      <div class="sequence-controls" data-gallery-controls>
+        <div class="sequence-choices" role="group" aria-label="Select a sequence">
+          <button type="button" data-scene="hku-main-building" aria-pressed="true"><img src="assets/images/sequences/hku-main-building.webp" width="40" height="30" loading="lazy" alt="">HKU Main Building</button>
+          <button type="button" data-scene="retail-street" aria-pressed="false"><img src="assets/images/sequences/retail-street.webp" width="40" height="30" loading="lazy" alt="">Retail Street</button>
+          <button type="button" data-scene="sysu-01" aria-pressed="false"><img src="assets/images/sequences/sysu-01.webp" width="40" height="30" loading="lazy" alt="">SYSU 01</button>
+        </div>
+        <span class="gallery-current sr-only" aria-live="polite" aria-atomic="true"></span>
+        <button type="button" class="gallery-play" aria-label="Pause video"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#pause"/></svg><span class="play-label">Pause</span></button>
+      </div>
+    </section>
+
+    <section class="paper-section gallery dataset-gallery" id="data" aria-labelledby="data-title" aria-roledescription="carousel">
+      <h2 id="data-title"><span class="section-number">IV.</span> Custom NVS dataset</h2>
+      <p class="figure-caption dataset-description">We collected six LiDAR–camera sequences. After spatial downsampling, we select <strong class="train-views">training views</strong> every 1&nbsp;m and 20° along each mapping trajectory. The remaining frames serve as <strong class="interpolation-views">interpolated test views</strong>. Additional trajectories recorded away from the mapping path provide <strong class="extrapolation-views">extrapolated test views</strong>. Initialization and optimization use only training RGB images and LiDAR scans from the mapping trajectory.</p>
+      <div class="dataset-view">
+        <div class="gallery-track" id="dataset-track" tabindex="0" aria-label="NVS dataset sequences">
+          <figure class="slide" data-name="Mall 01" data-scene="mall01" aria-current="true"><a href="assets/images/splits/mall01.webp" draggable="false"><img class="dataset-image" src="assets/images/splits/mall01-preview.webp" width="1008" height="432" loading="lazy" draggable="false" alt="Camera positions along the storefronts and potted trees of Mall 01."></a></figure>
+          <figure class="slide" data-name="Mall 02" data-scene="mall02"><a href="assets/images/splits/mall02.webp" draggable="false"><img class="dataset-image" src="assets/images/splits/mall02-preview.webp" width="1008" height="432" loading="lazy" draggable="false" alt="Camera paths across the glass storefront and café seating in Mall 02."></a></figure>
+          <figure class="slide" data-name="Building 01" data-scene="building01"><a href="assets/images/splits/building01.webp" draggable="false"><img class="dataset-image" src="assets/images/splits/building01-preview.webp" width="1008" height="432" loading="lazy" draggable="false" alt="Camera positions around the multi-story street corner and planted curb at Building 01."></a></figure>
+          <figure class="slide" data-name="Building 02" data-scene="building02"><a href="assets/images/splits/building02.webp?v=65368e55" draggable="false"><img class="dataset-image" src="assets/images/splits/building02-preview.webp?v=e96c72a4" width="1008" height="432" loading="lazy" draggable="false" alt="Training and test camera paths along the tiled shopfront at Building 02."></a></figure>
+          <figure class="slide" data-name="Hall 01" data-scene="hall01"><a href="assets/images/splits/hall01.webp" draggable="false"><img class="dataset-image" src="assets/images/splits/hall01-preview.webp" width="1008" height="432" loading="lazy" draggable="false" alt="Training and test camera positions beneath the curved exhibition-hall ceiling in Hall 01."></a></figure>
+          <figure class="slide" data-name="Hall 02" data-scene="hall02"><a href="assets/images/splits/hall02.webp" draggable="false"><img class="dataset-image" src="assets/images/splits/hall02-preview.webp" width="1008" height="432" loading="lazy" draggable="false" alt="Camera paths around the curved photo display inside Hall 02."></a></figure>
+        </div>
+        <ul class="view-legend" aria-label="Camera positions">
+          <li class="train-views"><span class="sr-only">Blue, </span>Training</li>
+          <li class="interpolation-views"><span class="sr-only">Green, </span>Interpolation</li>
+          <li class="extrapolation-views"><span class="sr-only">Red, </span>Extrapolation</li>
+        </ul>
+      </div>
+      <div class="sequence-controls" data-gallery-controls>
+        <div class="sequence-choices" role="group" aria-label="Select an NVS sequence" aria-controls="dataset-track">
+          <button type="button" data-scene="mall01" aria-pressed="true"><img src="assets/images/sequences/mall01.webp" width="40" height="30" loading="lazy" alt="">Mall 01</button>
+          <button type="button" data-scene="mall02" aria-pressed="false"><img src="assets/images/sequences/mall02.webp" width="40" height="30" loading="lazy" alt="">Mall 02</button>
+          <button type="button" data-scene="building01" aria-pressed="false"><img src="assets/images/sequences/building01.webp" width="40" height="30" loading="lazy" alt="">Building 01</button>
+          <button type="button" data-scene="building02" aria-pressed="false"><img src="assets/images/sequences/building02.webp?v=8e638646" width="40" height="30" loading="lazy" alt="">Building 02</button>
+          <button type="button" data-scene="hall01" aria-pressed="false"><img src="assets/images/sequences/hall01.webp" width="40" height="30" loading="lazy" alt="">Hall 01</button>
+          <button type="button" data-scene="hall02" aria-pressed="false"><img src="assets/images/sequences/hall02.webp" width="40" height="30" loading="lazy" alt="">Hall 02</button>
+        </div>
+        <span class="gallery-current sr-only" aria-live="polite" aria-atomic="true"></span>
+      </div>
+    </section>
+
+    <section class="paper-section gallery building-gallery" id="building-renderings" aria-labelledby="building-title" aria-roledescription="carousel">
+      <h2 id="building-title"><span class="section-number">V.</span> Rendering comparisons on the Building 02 sequence from our custom dataset</h2>
+      <p class="figure-caption building-caption gallery-current" id="building-caption" aria-live="polite" aria-atomic="true">
+        <span data-scene="interpolation" hidden>Interpolated views are distributed near training views.</span>
+        <span data-scene="extrapolation" hidden>Views beyond the training trajectory exhibit large parallax relative to training views.</span>
+        <span data-scene="novel">GeoComp-GS reduces blurring artifacts and background leakage in novel views off the training trajectory.</span>
+        <span data-scene="failure" hidden>Rendering remains infeasible for completely unobserved regions lacking training-view coverage.</span>
+      </p>
+      <figure class="camera-view" id="building-camera" aria-label="Building 02 camera trajectory">
+        <img src="assets/images/building02/trajectory.webp?v=b9737d77" width="1440" height="384" loading="lazy" alt="Camera paths along the Building 02 shopfront. The gold camera shows the position and direction of the view rendered below.">
+        <canvas width="1440" height="384" data-camera-atlas="assets/images/building02/camera-poses.webp" aria-hidden="true"></canvas>
+        <ul class="view-legend" aria-label="Camera positions">
+          <li class="train-views">Training</li>
+          <li class="interpolation-views">Interpolation</li>
+          <li class="extrapolation-views">Extrapolation</li>
+          <li class="current-camera"><img src="assets/images/building02/current-view.webp" width="20" height="20" loading="lazy" alt="">Current view</li>
+        </ul>
+      </figure>
+      <div class="gallery-track" id="building-track" tabindex="0" aria-label="Building 02 renderings">
+        <figure class="slide" data-name="Interpolated views" data-scene="interpolation">
+          <div class="render-panels">
+            <figure class="render-panel"><video data-src="media/building/interpolation/gssdf.mp4?v=067ce87e" width="720" height="576" muted loop playsinline preload="none" aria-label="GS-SDF, interpolated views"><track kind="metadata" src="media/building/interpolation-poses.vtt" label="Camera poses"></video><figcaption>GS-SDF</figcaption></figure>
+            <figure class="render-panel"><video data-src="media/building/interpolation/stopthepop.mp4?v=57dbc9ab" width="720" height="576" muted loop playsinline preload="none" aria-label="StopThePop*, interpolated views"></video><figcaption>StopThePop*</figcaption></figure>
+            <figure class="render-panel"><video data-src="media/building/interpolation/gcgs.mp4?v=581ead6c" width="720" height="576" muted loop playsinline preload="none" aria-label="GeoComp-GS, interpolated views"></video><figcaption>GeoComp-GS</figcaption></figure>
+          </div>
+        </figure>
+        <figure class="slide" data-name="Extrapolated views" data-scene="extrapolation" data-fps="30">
+          <div class="render-panels">
+            <figure class="render-panel"><video data-src="media/building/extrapolation/gssdf.mp4?v=ee22d43f" width="720" height="576" muted loop playsinline preload="none" aria-label="GS-SDF, extrapolated views"><track kind="metadata" src="media/building/extrapolation-poses.vtt?v=c90fdaf6" label="Camera poses"></video><figcaption>GS-SDF</figcaption></figure>
+            <figure class="render-panel"><video data-src="media/building/extrapolation/stopthepop.mp4?v=a1bfdf1e" width="720" height="576" muted loop playsinline preload="none" aria-label="StopThePop*, extrapolated views"></video><figcaption>StopThePop*</figcaption></figure>
+            <figure class="render-panel"><video data-src="media/building/extrapolation/gcgs.mp4?v=e33e3828" width="720" height="576" muted loop playsinline preload="none" aria-label="GeoComp-GS, extrapolated views"></video><figcaption>GeoComp-GS</figcaption></figure>
+          </div>
+        </figure>
+        <figure class="slide" data-name="Novel views" data-scene="novel" data-fps="30" aria-current="true">
+          <div class="render-panels">
+            <figure class="render-panel"><video data-src="media/building/novel/gssdf.mp4?v=7619b350" width="720" height="576" muted loop playsinline preload="none" aria-label="GS-SDF, novel views"><track kind="metadata" src="media/building/novel-poses.vtt?v=e5109551" label="Camera poses"></video><figcaption>GS-SDF</figcaption></figure>
+            <figure class="render-panel"><video data-src="media/building/novel/stopthepop.mp4?v=bca258ee" width="720" height="576" muted loop playsinline preload="none" aria-label="StopThePop*, novel views"></video><figcaption>StopThePop*</figcaption></figure>
+            <figure class="render-panel"><video data-src="media/building/novel/gcgs.mp4?v=4af4b1e9" width="720" height="576" muted loop playsinline preload="none" aria-label="GeoComp-GS, novel views"></video><figcaption>GeoComp-GS</figcaption></figure>
+          </div>
+        </figure>
+        <figure class="slide" data-name="Failure cases" data-scene="failure">
+          <div class="render-panels">
+            <figure class="render-panel"><video data-src="media/building/failure/gssdf.mp4?v=833860df" width="720" height="576" muted loop playsinline preload="none" aria-label="GS-SDF, failure cases"><track kind="metadata" src="media/building/failure-poses.vtt" label="Camera poses"></video><figcaption>GS-SDF</figcaption></figure>
+            <figure class="render-panel"><video data-src="media/building/failure/stopthepop.mp4?v=e5ddcaee" width="720" height="576" muted loop playsinline preload="none" aria-label="StopThePop*, failure cases"></video><figcaption>StopThePop*</figcaption></figure>
+            <figure class="render-panel"><video data-src="media/building/failure/gcgs.mp4?v=b585a4f0" width="720" height="576" muted loop playsinline preload="none" aria-label="GeoComp-GS, failure cases"></video><figcaption>GeoComp-GS</figcaption></figure>
+          </div>
+        </figure>
+      </div>
+      <div class="sequence-controls" data-gallery-controls>
+        <div class="sequence-choices" role="group" aria-label="Select a Building 02 view" aria-controls="building-caption building-camera building-track">
+          <button type="button" data-scene="interpolation" aria-pressed="false"><img src="assets/images/sequences/interpolation.webp?v=60cb86b8" width="40" height="30" loading="lazy" alt="">Interpolation</button>
+          <button type="button" data-scene="extrapolation" aria-pressed="false"><img src="assets/images/sequences/extrapolation.webp?v=e636a4a0" width="40" height="30" loading="lazy" alt="">Extrapolation</button>
+          <button type="button" data-scene="novel" aria-pressed="true"><img src="assets/images/sequences/novel.webp?v=1f0fd153" width="40" height="30" loading="lazy" alt="">Novel views</button>
+          <button type="button" data-scene="failure" aria-pressed="false"><img src="assets/images/sequences/failure.webp?v=1041958a" width="40" height="30" loading="lazy" alt="">Failure cases</button>
+        </div>
+        <button type="button" class="gallery-play" aria-label="Pause video"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#pause"/></svg><span class="play-label">Pause</span></button>
+      </div>
+    </section>
+
+  </main>
+  <footer class="paper-footer"><a href="#top">Back to top <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#up"/></svg></a></footer>
+</body>
+</html>
