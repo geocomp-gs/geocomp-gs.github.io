@@ -1,239 +1,46 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="320" height="320" viewBox="40 -32 320 320" role="img" aria-labelledby="title description">
+<svg xmlns="http://www.w3.org/2000/svg" width="192" height="192" viewBox="0 0 192 192" role="img" aria-labelledby="title desc">
   <title id="title">GeoComp-GS</title>
-  <desc id="description">A forward-leaning jade G. A mint lamina rises from its shoulder, and an iris ribbon curls over the right tip of its crossbar.</desc>
+  <desc id="desc">A hovering hummingbird within the G.</desc>
   <style>
+    svg { color: #122D43; }
     @media (prefers-color-scheme: dark) {
-      .bowl-0 { stop-color: #167D7C; }
-      .bowl-1 { stop-color: #299F92; }
-      .bowl-2 { stop-color: #279B88; }
-      .bowl-3 { stop-color: #53BBA1; }
-      .bowl-4 { stop-color: #2B9D8B; }
-      .bowl-5 { stop-color: #21887C; }
-      .bowl-6 { stop-color: #145962; }
-      .crown-0 { stop-color: #A2EDD0; }
-      .crown-1 { stop-color: #37AA91; }
-      .crown-2 { stop-color: #51CBB1; }
-      .crown-3 { stop-color: #1A827D; }
-      .crown-4 { stop-color: #79EBC5; }
-      .crown-5 { stop-color: #208B7E; }
-      .mint-0 { stop-color: #A8F1CF; }
-      .mint-1 { stop-color: #98E7C6; }
-      .mint-2 { stop-color: #D1F4DA; }
-      .mint-3 { stop-color: #66D2AC; }
-      .mint-4 { stop-color: #AFEEC9; }
-      .mint-5 { stop-color: #B3EDC9; }
-      .mint-6 { stop-color: #82DAB4; }
-      .iris-0 { stop-color: #B59AD9; }
-      .iris-1 { stop-color: #B391DF; }
-      .iris-2 { stop-color: #EBD0F3; }
-      .iris-3 { stop-color: #B89AD9; }
-      .iris-4 { stop-color: #A882D6; }
-      .iris-5 { stop-color: #DCC0EE; }
-      .iris-6 { stop-color: #CDAFE9; }
-      .lip-0 { stop-color: #47BA9F; }
-      .lip-1 { stop-color: #58BEA5; }
-      .lip-2 { stop-color: #36A996; }
-      .lip-3 { stop-color: #2F9C92; }
-      .lip-4 { stop-color: #71D9B4; }
-      .lip-5 { stop-color: #267E7F; }
-      .on-leaf-0 { stop-color: #A59ACC; }
-      .on-leaf-1 { stop-color: #CFBAEA; }
-      .on-leaf-2 { stop-color: #BBA8D9; }
-      .on-leaf-3 { stop-color: #D5C1EA; }
-      .on-bar-0 { stop-color: #68B49E; }
-      .on-bar-1 { stop-color: #8EABB9; }
-      .on-bar-2 { stop-color: #BD9FD8; }
-      .on-bar-3 { stop-color: #DFC9ED; }
-      .bar-edge-0 { stop-color: #76BDAE; }
-      .bar-edge-1 { stop-color: #A4DBB8; }
-      .bar-edge-2 { stop-color: #D0EDD0; }
-      .mint-edge-0 { stop-color: #9DE7C5; }
-      .mint-edge-1 { stop-color: #E0F8D7; }
-      .mint-edge-2 { stop-color: #93DDBA; }
-      .main-ink { fill: #E8F3F2; }
-      .suffix-ink { fill: #A3CDC3; }
+      svg { color: #F4FAFF; }
+    }
+    @media (max-width: 32px) {
+      .full { display: none; }
+      .compact { display: inline; }
     }
   </style>
   <defs>
-    <path id="bowl-cut" d="M282.3 86.1 C277.4 66.6 258.0 58.0 231.1 59.4 C185.6 60.5 138.6 87.5 103 122.5 C77.4 148 62.8 175.6 64.8 199.7 C67.1 229.9 90.1 248.3 130.1 241.3 C183.9 232.1 245.2 185.5 282.8 131 L180.4 147.1 L162.6 169.9 L223.5 159.6 C220.0 173.3 197.5 190.3 175.0 198.4 C148.0 208.8 122.7 203.7 117.0 182.0 C110.6 157.1 129.7 131.6 157.2 111.8 C183.6 92.7 210.0 82.0 228.4 90.2 C237 94.1 242.7 101.3 243.4 108.5 C255.1 99.5 268.6 92.5 282.3 86.1 Z"/>
-    <path id="crown-cut" d="M96.1 130.1 C133.0 87.7 185.9 60.2 231.1 59.4 C259.1 58.2 277.2 66.5 282.3 86.1 C268.6 92.5 255.1 99.5 243.4 108.5 C242.4 98.0 234.3 91.0 222.4 88.8 C188.5 82.3 137.7 99.1 96.1 130.1 Z"/>
-    <path id="mint-cut" d="M96.1 130.1 C140.8 80.3 207.0 33.7 260.1 38.6 C287.6 40.5 307.0 53.5 306.5 78.9 C305.8 102.4 286.7 133.5 264.4 157.7 C245.7 177.3 224.0 195.9 200.1 208.3 C248.7 169.2 281.7 122.5 284.0 96.8 C286.4 71.2 265.2 58.2 235 59.3 C187.1 59.5 136.2 92.2 96.1 130.1 Z"/>
-    <path id="iris-cut" d="M143.8 86.4 C190.2 40.6 247.5 8.3 292.2 12.8 C321.8 15.4 338.5 32.2 334.1 59.6 C329.5 88.0 303.7 120.5 275.2 141.1 C263.3 149.6 248.0 154.9 223.6 159.6 C245.5 150.8 261.6 138.3 279 116.6 C298.7 92.2 314.5 71.3 316.5 54.6 C319.5 32.4 299.6 22.1 277.0 24.8 C232.9 27.1 180.8 57.3 143.8 86.4 Z"/>
-    <path id="lip-cut" d="M180.4 147.1 L282.8 131 C272.6 143.9 258.5 151.4 240.4 155.6 L162.6 169.9 Z"/>
-    <linearGradient id="bowl" gradientUnits="userSpaceOnUse" x1="77" y1="216" x2="240" y2="118">
-      <stop class="bowl-0" offset="0.0" stop-color="#085452"/>
-      <stop class="bowl-1" offset="0.43" stop-color="#096F67"/>
-      <stop class="bowl-2" offset="0.74" stop-color="#03645B"/>
-      <stop class="bowl-3" offset="1.0" stop-color="#13796D"/>
+    <linearGradient id="sun" x1="0.1" y1="0" x2="0.84" y2="0.8">
+      <stop stop-color="#FFBE32"/>
+      <stop offset="0.48" stop-color="#FF7626"/>
+      <stop offset="1" stop-color="#EB3932"/>
     </linearGradient>
-    <radialGradient id="bowl-wash-0" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="matrix(25 -55 18 9 82 166)">
-      <stop class="bowl-4" offset="0" stop-color="#04635B" stop-opacity=".94"/>
-      <stop class="bowl-4" offset=".33" stop-color="#04635B" stop-opacity=".85"/>
-      <stop class="bowl-4" offset=".68" stop-color="#04635B" stop-opacity=".41"/>
-      <stop class="bowl-4" offset="1" stop-color="#04635B" stop-opacity="0"/>
-    </radialGradient>
-    <radialGradient id="bowl-wash-1" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="matrix(70 -36 13 23 173 196)">
-      <stop class="bowl-5" offset="0" stop-color="#08574F" stop-opacity=".94"/>
-      <stop class="bowl-5" offset=".33" stop-color="#08574F" stop-opacity=".85"/>
-      <stop class="bowl-5" offset=".68" stop-color="#08574F" stop-opacity=".41"/>
-      <stop class="bowl-5" offset="1" stop-color="#08574F" stop-opacity="0"/>
-    </radialGradient>
-    <radialGradient id="bowl-wash-2" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="matrix(66 -12 4 20 130 230)">
-      <stop class="bowl-6" offset="0" stop-color="#0B393B" stop-opacity=".94"/>
-      <stop class="bowl-6" offset=".33" stop-color="#0B393B" stop-opacity=".85"/>
-      <stop class="bowl-6" offset=".68" stop-color="#0B393B" stop-opacity=".41"/>
-      <stop class="bowl-6" offset="1" stop-color="#0B393B" stop-opacity="0"/>
-    </radialGradient>
-    <linearGradient id="crown" gradientUnits="userSpaceOnUse" x1="125" y1="111" x2="271" y2="76">
-      <stop class="crown-0" offset="0.0" stop-color="#62D2AC"/>
-      <stop class="crown-1" offset="0.43" stop-color="#087E63"/>
-      <stop class="crown-2" offset="0.74" stop-color="#098B76"/>
-      <stop class="crown-3" offset="1.0" stop-color="#07554F"/>
+    <linearGradient id="aqua" x1="0.1" y1="0" x2="1" y2="0.95">
+      <stop stop-color="#23D5CC"/>
+      <stop offset="0.55" stop-color="#01B4B1"/>
+      <stop offset="1" stop-color="#0087AC"/>
     </linearGradient>
-    <radialGradient id="crown-wash-0" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="matrix(58 -24 8 18 166 94)">
-      <stop class="crown-4" offset="0" stop-color="#22C9A5" stop-opacity=".94"/>
-      <stop class="crown-4" offset=".33" stop-color="#22C9A5" stop-opacity=".85"/>
-      <stop class="crown-4" offset=".68" stop-color="#22C9A5" stop-opacity=".41"/>
-      <stop class="crown-4" offset="1" stop-color="#22C9A5" stop-opacity="0"/>
-    </radialGradient>
-    <radialGradient id="crown-wash-1" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="matrix(45 -4 3 26 235 62)">
-      <stop class="crown-5" offset="0" stop-color="#075848" stop-opacity=".94"/>
-      <stop class="crown-5" offset=".33" stop-color="#075848" stop-opacity=".85"/>
-      <stop class="crown-5" offset=".68" stop-color="#075848" stop-opacity=".41"/>
-      <stop class="crown-5" offset="1" stop-color="#075848" stop-opacity="0"/>
-    </radialGradient>
-    <linearGradient id="mint" gradientUnits="userSpaceOnUse" x1="121" y1="116" x2="301" y2="68">
-      <stop class="mint-0" offset="0.0" stop-color="#9BE8C6"/>
-      <stop class="mint-1" offset="0.43" stop-color="#92E3C0"/>
-      <stop class="mint-2" offset="0.74" stop-color="#B8F2D1"/>
-      <stop class="mint-3" offset="1.0" stop-color="#53BD9B"/>
+    <linearGradient id="sky" x1="0" y1="0.1" x2="0.9" y2="0.8">
+      <stop stop-color="#1FB7FA"/>
+      <stop offset="0.5" stop-color="#0875DA"/>
+      <stop offset="1" stop-color="#2849B3"/>
     </linearGradient>
-    <radialGradient id="mint-wash-0" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="matrix(73 -24 10 31 211 61)">
-      <stop class="mint-4" offset="0" stop-color="#9AEBC6" stop-opacity=".94"/>
-      <stop class="mint-4" offset=".33" stop-color="#9AEBC6" stop-opacity=".85"/>
-      <stop class="mint-4" offset=".68" stop-color="#9AEBC6" stop-opacity=".41"/>
-      <stop class="mint-4" offset="1" stop-color="#9AEBC6" stop-opacity="0"/>
-    </radialGradient>
-    <radialGradient id="mint-wash-1" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="matrix(36 -42 16 15 280 120)">
-      <stop class="mint-5" offset="0" stop-color="#A4E7C4" stop-opacity=".94"/>
-      <stop class="mint-5" offset=".33" stop-color="#A4E7C4" stop-opacity=".85"/>
-      <stop class="mint-5" offset=".68" stop-color="#A4E7C4" stop-opacity=".41"/>
-      <stop class="mint-5" offset="1" stop-color="#A4E7C4" stop-opacity="0"/>
-    </radialGradient>
-    <radialGradient id="mint-wash-2" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="matrix(25 2 -2 43 285 66)">
-      <stop class="mint-6" offset="0" stop-color="#6BD1A8" stop-opacity=".94"/>
-      <stop class="mint-6" offset=".33" stop-color="#6BD1A8" stop-opacity=".85"/>
-      <stop class="mint-6" offset=".68" stop-color="#6BD1A8" stop-opacity=".41"/>
-      <stop class="mint-6" offset="1" stop-color="#6BD1A8" stop-opacity="0"/>
-    </radialGradient>
-    <linearGradient id="iris" gradientUnits="userSpaceOnUse" x1="169" y1="78" x2="314" y2="72">
-      <stop class="iris-0" offset="0.0" stop-color="#9571C0"/>
-      <stop class="iris-1" offset="0.43" stop-color="#AE89D5"/>
-      <stop class="iris-2" offset="0.74" stop-color="#DAC1EB"/>
-      <stop class="iris-3" offset="1.0" stop-color="#AA86D1"/>
-    </linearGradient>
-    <radialGradient id="iris-wash-0" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="matrix(59 -7 3 25 288 11)">
-      <stop class="iris-4" offset="0" stop-color="#936BC3" stop-opacity=".94"/>
-      <stop class="iris-4" offset=".33" stop-color="#936BC3" stop-opacity=".85"/>
-      <stop class="iris-4" offset=".68" stop-color="#936BC3" stop-opacity=".41"/>
-      <stop class="iris-4" offset="1" stop-color="#936BC3" stop-opacity="0"/>
-    </radialGradient>
-    <radialGradient id="iris-wash-1" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="matrix(11 -40 23 7 329 66)">
-      <stop class="iris-5" offset="0" stop-color="#C8A8E7" stop-opacity=".94"/>
-      <stop class="iris-5" offset=".33" stop-color="#C8A8E7" stop-opacity=".85"/>
-      <stop class="iris-5" offset=".68" stop-color="#C8A8E7" stop-opacity=".41"/>
-      <stop class="iris-5" offset="1" stop-color="#C8A8E7" stop-opacity="0"/>
-    </radialGradient>
-    <radialGradient id="iris-wash-2" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="matrix(29 -26 14 15 282 119)">
-      <stop class="iris-6" offset="0" stop-color="#C2A4E1" stop-opacity=".94"/>
-      <stop class="iris-6" offset=".33" stop-color="#C2A4E1" stop-opacity=".85"/>
-      <stop class="iris-6" offset=".68" stop-color="#C2A4E1" stop-opacity=".41"/>
-      <stop class="iris-6" offset="1" stop-color="#C2A4E1" stop-opacity="0"/>
-    </radialGradient>
-    <linearGradient id="lip" gradientUnits="userSpaceOnUse" x1="162" y1="169" x2="274" y2="137">
-      <stop class="lip-0" offset="0.0" stop-color="#087565"/>
-      <stop class="lip-1" offset="0.43" stop-color="#0B7766"/>
-      <stop class="lip-2" offset="0.74" stop-color="#0C695D"/>
-      <stop class="lip-3" offset="1.0" stop-color="#0B695D"/>
-    </linearGradient>
-    <radialGradient id="lip-wash-0" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="matrix(31 -7 2 13 191 167)">
-      <stop class="lip-4" offset="0" stop-color="#0E957B" stop-opacity=".94"/>
-      <stop class="lip-4" offset=".33" stop-color="#0E957B" stop-opacity=".85"/>
-      <stop class="lip-4" offset=".68" stop-color="#0E957B" stop-opacity=".41"/>
-      <stop class="lip-4" offset="1" stop-color="#0E957B" stop-opacity="0"/>
-    </radialGradient>
-    <radialGradient id="lip-wash-1" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="matrix(28 -9 2 14 249 140)">
-      <stop class="lip-5" offset="0" stop-color="#125755" stop-opacity=".94"/>
-      <stop class="lip-5" offset=".33" stop-color="#125755" stop-opacity=".85"/>
-      <stop class="lip-5" offset=".68" stop-color="#125755" stop-opacity=".41"/>
-      <stop class="lip-5" offset="1" stop-color="#125755" stop-opacity="0"/>
-    </radialGradient>
-    <linearGradient id="on-leaf" gradientUnits="userSpaceOnUse" x1="273" y1="148" x2="306" y2="83">
-      <stop class="on-leaf-0" offset="0" stop-color="#766BA7"/>
-      <stop class="on-leaf-1" offset="0.28" stop-color="#AFA1D1"/>
-      <stop class="on-leaf-2" offset="0.62" stop-color="#AA96CE"/>
-      <stop class="on-leaf-3" offset="1" stop-color="#BDA5DC"/>
-    </linearGradient>
-    <linearGradient id="on-bar" gradientUnits="userSpaceOnUse" x1="231" y1="159" x2="282" y2="130">
-      <stop class="on-bar-0" offset="0" stop-color="#367F75"/>
-      <stop class="on-bar-1" offset="0.36" stop-color="#6886A3"/>
-      <stop class="on-bar-2" offset="0.69" stop-color="#A790C7"/>
-      <stop class="on-bar-3" offset="1" stop-color="#C9B5DF"/>
-    </linearGradient>
-    <linearGradient id="bar-edge" gradientUnits="userSpaceOnUse" x1="165" y1="169" x2="282" y2="133">
-      <stop class="bar-edge-0" offset="0" stop-color="#40968C"/>
-      <stop class="bar-edge-1" offset="0.52" stop-color="#7CB9A8"/>
-      <stop class="bar-edge-2" offset="1" stop-color="#C1E5C7"/>
-    </linearGradient>
-    <linearGradient id="mint-edge" gradientUnits="userSpaceOnUse" x1="155" y1="85" x2="286" y2="71">
-      <stop class="mint-edge-0" offset="0" stop-color="#8FE0BF"/>
-      <stop class="mint-edge-1" offset="0.64" stop-color="#D1F4D7"/>
-      <stop class="mint-edge-2" offset="1" stop-color="#7DD3AE"/>
-    </linearGradient>
-    <clipPath id="inside-mint" clipPathUnits="userSpaceOnUse"><use xlink:href="#mint-cut" fill="none"/></clipPath>
-    <clipPath id="inside-bowl" clipPathUnits="userSpaceOnUse"><use xlink:href="#bowl-cut" fill="none"/></clipPath>
-    <g id="bowl-surface">
-      <use xlink:href="#bowl-cut" fill="url(#bowl)"/>
-      <use xlink:href="#bowl-cut" fill="url(#bowl-wash-0)"/>
-      <use xlink:href="#bowl-cut" fill="url(#bowl-wash-1)"/>
-      <use xlink:href="#bowl-cut" fill="url(#bowl-wash-2)"/>
-    </g>
-    <g id="crown-surface">
-      <use xlink:href="#crown-cut" fill="url(#crown)"/>
-      <use xlink:href="#crown-cut" fill="url(#crown-wash-0)"/>
-      <use xlink:href="#crown-cut" fill="url(#crown-wash-1)"/>
-    </g>
-    <g id="mint-surface">
-      <use xlink:href="#mint-cut" fill="url(#mint)"/>
-      <use xlink:href="#mint-cut" fill="url(#mint-wash-0)"/>
-      <use xlink:href="#mint-cut" fill="url(#mint-wash-1)"/>
-      <use xlink:href="#mint-cut" fill="url(#mint-wash-2)"/>
-    </g>
-    <g id="iris-surface">
-      <use xlink:href="#iris-cut" fill="url(#iris)"/>
-      <use xlink:href="#iris-cut" fill="url(#iris-wash-0)"/>
-      <use xlink:href="#iris-cut" fill="url(#iris-wash-1)"/>
-      <use xlink:href="#iris-cut" fill="url(#iris-wash-2)"/>
-    </g>
-    <g id="lip-surface">
-      <use xlink:href="#lip-cut" fill="url(#lip)"/>
-      <use xlink:href="#lip-cut" fill="url(#lip-wash-0)"/>
-      <use xlink:href="#lip-cut" fill="url(#lip-wash-1)"/>
-    </g>
   </defs>
-  <g id="monogram">
-    <g class="trailing-iris" opacity="1"><use xlink:href="#iris-surface" fill="none"/></g>
-    <use xlink:href="#mint-surface" fill="none"/>
-    <g clip-path="url(#inside-mint)"><path d="M146.5 88.1 C184.7 61.5 215.4 53.6 244.7 55.3 C264.3 56.3 279.7 64.8 284.8 79.9 C276.3 64.4 256.2 59.1 236.3 59.3 C206.1 59.6 175.6 70.3 146.5 88.1 Z" fill="url(#mint-edge)" opacity=".46"/></g>
-    <use xlink:href="#bowl-surface" fill="none"/>
-    <g clip-path="url(#inside-bowl)">
-      <use xlink:href="#crown-surface" fill="none"/>
-      <use xlink:href="#lip-surface" fill="none"/>
-      <path d="M163.1 169.6 C184.8 165.1 212 159.3 238.5 154.7 C257.6 151.4 271.7 143.5 282.8 131 C271.7 145.1 257 152.7 239.1 156.5 L162.6 169.9 Z" fill="url(#bar-edge)" opacity=".76"/>
-    </g>
-    <g class="promoted-iris" opacity="1">
-      <g clip-path="url(#inside-mint)"><use xlink:href="#iris-cut" fill="url(#on-leaf)"/></g>
-      <g clip-path="url(#inside-bowl)"><use xlink:href="#iris-cut" fill="url(#on-bar)"/></g>
-    </g>
+  <g class="full">
+    <path fill="currentColor" d="M61 41C79 26 99 18 123 18C149 18 170 28 185 44L168 60L145 56C134 45 123 43 112 49C100 55 95 70 86 80Z"/>
+    <path fill="currentColor" d="M32 77C25 89 22 101 22 113C22 151 53 177 97 177C127 177 153 166 172 151L185 97H125L112 121H148L143 137C131 145 116 150 101 150C88 150 77 147 69 141C95 136 109 116 120 94C131 71 145 62 189 65C150 54 128 59 115 80C103 99 94 107 76 114C61 120 55 131 51 145C46 121 55 102 74 85Z"/>
+    <circle cx="125.3" cy="56.1" r="4.05" fill="currentColor"/>
+    <path fill="url(#sun)" d="M86 80C61 70 37 44 36 23C35 3 60 20 73 40C81 52 85 68 86 80Z"/>
+    <path fill="url(#sky)" opacity="0.92" d="M86 80C59 85 30 74 17 55C1 30 43 40 63 56Q78 69 86 80Z"/>
+    <path fill="url(#aqua)" d="M86 80C71 99 39 104 20 94C-2 82 21 70 45 70Q68 70 86 80Z"/>
+  </g>
+  <g class="compact" display="none">
+    <path fill="currentColor" d="M65 41C80 25 99 17 123 17C150 17 171 27 186 43L165 64C144 64 132 73 120 95C109 115 94 130 70 139C77 144 88 147 101 147C116 147 129 143 141 135L145 123H106L122 95H188L174 152C153 168 128 179 96 179C51 179 20 151 20 113C20 101 23 89 30 77L73 85C56 100 47 118 51 141C55 125 64 116 77 110C94 102 101 94 111 78C122 61 135 55 169 54L143 51C132 39 121 38 110 45C99 52 94 65 86 80Z"/>
+    <circle cx="124" cy="52" r="5.4" fill="currentColor"/>
+    <path fill="url(#sun)" d="M86 80C50 68 24 34 32 17C39 2 82 26 86 80Z"/>
+    <path fill="url(#sky)" d="M86 80C53 88 13 71 8 49C3 26 60 39 86 80Z"/>
+    <path fill="url(#aqua)" d="M86 80C63 108 6 105 5 85C4 66 51 63 86 80Z"/>
   </g>
 </svg>

@@ -1,0 +1,190 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="896" height="172" viewBox="0 0 896 172" role="img" aria-labelledby="title desc">
+  <title id="title">GeoComp-GS</title>
+  <desc id="desc">Three wings of the hummingbird move in depth. Five fixed ellipses on the C change size and overlap in turn. The frontmost is largest and the rearmost disappears.</desc>
+  <style>
+    @media screen and (prefers-reduced-motion: no-preference) {
+      svg {
+        --period: 3s;
+        --swing: cubic-bezier(.37,0,.63,1);
+      }
+      .wings { isolation: isolate; }
+      .order {
+        mix-blend-mode: plus-lighter;
+        animation: wing-order var(--period) var(--swing) infinite;
+      }
+      /* Front to back: 321, 231, 123, 213. */
+      .w2 { animation-delay: calc(-.75 * var(--period)); }
+      .w3 { animation-delay: calc(-.5 * var(--period)); }
+      .w4 { animation-delay: calc(-.25 * var(--period)); }
+      @keyframes wing-order {
+        0%, 4.5%, 95.5%, 100% { opacity: 1; }
+        20.5%, 79.5% { opacity: 0; }
+      }
+      /* All instances of a wing share the same projection about its root. */
+      .wings use {
+        transform-origin: 86px 80px;
+        animation: outer-wing var(--period) var(--swing) infinite;
+      }
+      .wings [href="#wing-3"] { animation-delay: calc(-.5 * var(--period)); }
+      .wings [href="#wing-2"] { animation: middle-wing calc(.5 * var(--period)) var(--swing) infinite; }
+      @keyframes outer-wing {
+        0%, 25%, 100% { transform: scale(.9); }
+        50% { transform: scale(1.1); }
+      }
+      @keyframes middle-wing {
+        0%, 100% { transform: scale(1); }
+        50% { transform: scale(1.1); }
+      }
+
+      /* A local scale changes only the projected size. Each center and tilt is fixed. */
+      .still { display: none; }
+      .depth { display: inline; }
+      .depth ellipse {
+        transform-origin: 0 0;
+        animation: size-in-depth var(--period) linear var(--start) infinite,
+                   hide-rear var(--period) var(--swing) var(--start) infinite;
+      }
+      .b1 { --start: calc(-.8 * var(--period)); }
+      .b2 { --start: calc(-.6 * var(--period)); }
+      .b3 { --start: calc(-.4 * var(--period)); }
+      .b4 { --start: calc(-.2 * var(--period)); }
+      .b5 { --start: 0s; }
+      /* Match the speed across depth steps. Reverse direction while hidden. */
+      @keyframes size-in-depth {
+        0%   { transform: scale(1);    animation-timing-function: cubic-bezier(.333,0,.667,.692); }
+        20%  { transform: scale(.865); animation-timing-function: cubic-bezier(.333,.362,.667,.687); }
+        40%  { transform: scale(.75);  animation-timing-function: cubic-bezier(.333,.36,.667,.667); }
+        60%  { transform: scale(.65);  animation-timing-function: cubic-bezier(.333,.333,.667,1); }
+        80%  { transform: scale(.55);  animation-timing-function: cubic-bezier(.333,0,.667,.951); }
+        90%  { transform: scale(.96);  animation-timing-function: cubic-bezier(.333,.5,.667,1); }
+        100% { transform: scale(1); }
+      }
+      @keyframes hide-rear {
+        0%, 60%, 100% { opacity: 1; }
+        70%, 90% { opacity: 0; }
+      }
+      /* Front to back: 54321, 15432, 21543, 32154, 43215.
+         Swap paint order while the crossing ellipse is fully invisible. */
+      .back { --a: visible; --b: hidden; }
+      .front { --a: hidden; --b: visible; }
+      .back, .front { animation: var(--order) var(--period) step-end infinite; }
+      .b1 { --order: paint-one; }
+      .b2 { --order: paint-two; }
+      .b3 { --order: paint-three; }
+      @keyframes paint-one {
+        0% { visibility: var(--b); }
+        70%, 100% { visibility: var(--a); }
+      }
+      @keyframes paint-two {
+        0%, 70%, 100% { visibility: var(--a); }
+        20% { visibility: var(--b); }
+      }
+      @keyframes paint-three {
+        0%, 70%, 100% { visibility: var(--a); }
+        40% { visibility: var(--b); }
+      }
+    }
+  </style>
+  <defs>
+    <linearGradient id="sun" x1="0.1" y1="0" x2="0.84" y2="0.8">
+      <stop stop-color="#FFBE32"/>
+      <stop offset="0.48" stop-color="#FF7626"/>
+      <stop offset="1" stop-color="#EB3932"/>
+    </linearGradient>
+    <linearGradient id="aqua" x1="0.1" y1="0" x2="1" y2="0.95">
+      <stop stop-color="#23D5CC"/>
+      <stop offset="0.55" stop-color="#01B4B1"/>
+      <stop offset="1" stop-color="#0087AC"/>
+    </linearGradient>
+    <linearGradient id="sky" x1="0" y1="0.1" x2="0.9" y2="0.8">
+      <stop stop-color="#1FB7FA"/>
+      <stop offset="0.5" stop-color="#0875DA"/>
+      <stop offset="1" stop-color="#2849B3"/>
+    </linearGradient>
+    <path fill="url(#sun)" d="M86 80C61 70 37 44 36 23C35 3 60 20 73 40C81 52 85 68 86 80Z" id="wing-1"/>
+    <path fill="url(#sky)" opacity="0.92" d="M86 80C59 85 30 74 17 55C1 30 43 40 63 56Q78 69 86 80Z" id="wing-2"/>
+    <path fill="url(#aqua)" d="M86 80C71 99 39 104 20 94C-2 82 21 70 45 70Q68 70 86 80Z" id="wing-3"/>
+  </defs>
+  <g transform="translate(0.2996 1.7334) scale(0.9786)">
+    <g transform="translate(5 -1) scale(0.806)" id="hummingbird">
+      <path fill="#122D43" d="M61 41C79 26 99 18 123 18C149 18 170 28 185 44L168 60L145 56C134 45 123 43 112 49C100 55 95 70 86 80Z"/>
+      <path fill="#122D43" d="M32 77C25 89 22 101 22 113C22 151 53 177 97 177C127 177 153 166 172 151L185 97H125L112 121H148L143 137C131 145 116 150 101 150C88 150 77 147 69 141C95 136 109 116 120 94C131 71 145 62 189 65C150 54 128 59 115 80C103 99 94 107 76 114C61 120 55 131 51 145C46 121 55 102 74 85Z"/>
+      <circle cx="125.3" cy="56.1" r="4.05" fill="#122D43"/>
+      <g class="wings">
+        <g class="order w1">
+          <use href="#wing-1"/>
+          <use href="#wing-2"/>
+          <use href="#wing-3"/>
+        </g>
+        <g class="order w2" opacity="0">
+          <use href="#wing-1"/>
+          <use href="#wing-3"/>
+          <use href="#wing-2"/>
+        </g>
+        <g class="order w3" opacity="0">
+          <use href="#wing-3"/>
+          <use href="#wing-2"/>
+          <use href="#wing-1"/>
+        </g>
+        <g class="order w4" opacity="0">
+          <use href="#wing-3"/>
+          <use href="#wing-1"/>
+          <use href="#wing-2"/>
+        </g>
+      </g>
+    </g>
+    <g fill="#122D43" fill-rule="evenodd" transform="translate(167 38.5) scale(0.87419 0.879) matrix(1 0 -0.122 1 0 0)" id="eo">
+      <path d="M73.4 69H18.1C19.8 80.6 28.3 86.8 40 86.8C49.6 86.8 55.8 83.4 61.5 77.8L71.8 87.5C64.7 96.9 53.2 102 39.3 102C16.6 102 0 86.3 0 63.7C0 42 15.7 25 37.8 25C60.1 25 74 40.6 74 62Q74 65.7 73.4 69ZM18.3 56.9H56.6C55.5 45.9 48 39.5 37.9 39.5C27.9 39.5 20.7 46.1 18.3 56.9Z"/>
+      <path transform="translate(82 0)" d="M39 25C61.7 25 78 41.7 78 63.5S61.4 102 39 102C16.3 102 0 85.4 0 63.5S16.7 25 39 25ZM39 41.4C26.6 41.4 18.5 50.7 18.5 63.5C18.5 76.3 27 85.6 39 85.6C51.3 85.6 59.5 76.5 59.5 63.5C59.5 50.9 51.1 41.4 39 41.4Z"/>
+    </g>
+    <g transform="translate(318.9794 29.1612) scale(1.1029 1.0538) matrix(1 0 -0.122 1 0 0)" fill="#122D43" id="compositing">
+      <g>
+        <path d="M94 17.6L79.8 30.1C73.1 20.7 64.1 16.1 52.8 16.1C48.1 16.1 44.6 16.9 41 18.1L36.25 .39Q43.5 -2 53.1 -2C70.6 -2 84.9 4.9 94 17.6ZM20.32 55.5C22.5 72 33.9 83.9 52.8 83.9C64.3 83.9 73.4 79 80.6 69.6L94.7 81.4C84.9 94.9 70.4 102 52.3 102C25.1 102 6.25 86.25 1.6 64.1L20.32 55.5Z"/>
+        <g class="still">
+          <ellipse rx="18.55" ry="9.14" transform="translate(36.8 9.7) rotate(-13)" fill="url(#sun)"/>
+          <ellipse rx="20.3" ry="10.15" transform="translate(22 22.9) rotate(-18)" fill="url(#aqua)" opacity="0.94"/>
+          <ellipse rx="18.05" ry="10.6" transform="translate(12.5 38.1) rotate(-24)" fill="url(#sky)" opacity="0.94"/>
+          <ellipse rx="14.65" ry="9.0" transform="translate(10.6 53.3) rotate(-33)" fill="url(#aqua)"/>
+          <ellipse rx="10.2" ry="6.5" transform="translate(11.75 66.3) rotate(-43)" fill="url(#sky)"/>
+        </g>
+        <g class="depth" display="none">
+          <g class="b1 back" transform="translate(36.8 9.7) rotate(-13)">
+            <ellipse rx="22.4349" ry="11.0542" fill="url(#sun)"/>
+          </g>
+          <g class="b2 back" transform="translate(22 22.9) rotate(-18)">
+            <ellipse rx="22.2711" ry="11.1355" fill="url(#aqua)"/>
+          </g>
+          <g class="b3 back" transform="translate(12.5 38.1) rotate(-24)">
+            <ellipse rx="20.55" ry="12.0681" fill="url(#sky)"/>
+          </g>
+          <g class="b4" transform="translate(10.6 53.3) rotate(-33)">
+            <ellipse rx="20.092" ry="12.3432" fill="url(#aqua)"/>
+          </g>
+          <g class="b5" transform="translate(11.75 66.3) rotate(-43)">
+            <ellipse rx="19.7274" ry="12.5714" fill="url(#sky)"/>
+          </g>
+          <g class="b1 front" transform="translate(36.8 9.7) rotate(-13)">
+            <ellipse rx="22.4349" ry="11.0542" fill="url(#sun)"/>
+          </g>
+          <g class="b2 front" transform="translate(22 22.9) rotate(-18)">
+            <ellipse rx="22.2711" ry="11.1355" fill="url(#aqua)"/>
+          </g>
+          <g class="b3 front" transform="translate(12.5 38.1) rotate(-24)">
+            <ellipse rx="20.55" ry="12.0681" fill="url(#sky)"/>
+          </g>
+        </g>
+        <ellipse rx="5.4" ry="3.15" transform="translate(35.9 -6.1) rotate(-12)" fill="#FF6C2A"/>
+        <ellipse rx="4.45" ry="2.8" transform="translate(13.1 2.4) rotate(-15)" fill="#FFAA21"/>
+        <ellipse rx="3.6" ry="2.5" transform="translate(0.6 17) rotate(-15)" fill="#0BBAB2"/>
+      </g>
+    </g>
+    <g fill="#122D43" fill-rule="evenodd" transform="translate(424.15 38.5) scale(0.8742 0.879) matrix(1 0 -0.122 1 0 0)" id="suffix">
+      <path d="M39 25C61.7 25 78 41.7 78 63.5S61.4 102 39 102C16.3 102 0 85.4 0 63.5S16.7 25 39 25ZM39 41.4C26.6 41.4 18.5 50.7 18.5 63.5C18.5 76.3 27 85.6 39 85.6C51.3 85.6 59.5 76.5 59.5 63.5C59.5 50.9 51.1 41.4 39 41.4Z"/>
+      <path transform="translate(88 0)" d="M0 27H18V37.2C23.1 29.9 30.7 25 41 25Q57.1 25 63.9 38.5C70.5 29.6 78.6 25 90.1 25C106.8 25 116 35.7 116 54.1V100H97.6V58.9C97.6 47.6 92.9 41.9 83.9 41.9C74.5 41.9 67.2 49.5 67.2 60.5V100H48.8V58.9C48.8 47.7 44.1 41.9 35.1 41.9C25.6 41.9 18.4 49.6 18.4 60.8V100H0Z"/>
+      <path transform="translate(215 0)" d="M0 27H18V37C23.5 29.4 32.5 25 43.8 25C64.7 25 79.3 41.2 79.3 63.5C79.3 86 64.5 102 43.6 102C32.9 102 24.3 98.2 18.5 90.8V126H0ZM39.2 41.5C26.8 41.5 18 51.1 18 63.5C18 76.5 26.9 85.5 39.2 85.5C51.6 85.5 60.5 76.4 60.5 63.5S51.6 41.5 39.2 41.5Z"/>
+      <path fill="#FA612D" transform="translate(302 0)" d="M7.8 45H47.5L39.7 60.6H0Z"/>
+      <path transform="translate(357 0)" d="M97 16.8L83.3 29.6C75 20.4 65.7 15.7 53.5 15.7C34 15.7 19.9 30.1 19.9 50.1C19.9 70.2 33.2 84.7 54.1 84.7C65.1 84.7 74.3 81.2 80.4 75.6V60.6H51.7L58.9 45H99V84.5C87.1 95.7 71.8 102 53.3 102C21.3 102 0 80 0 50C0 20.8 22.4 -2 53.9 -2Q81.6 -2 97 16.8Z"/>
+      <path transform="translate(469 0)" d="M78.6 14L66.6 27.6C58 19.7 48.5 15 37.1 15C27.2 15 21.5 19.1 21.5 25.8C21.5 33.5 28.8 36 44.9 39.9C69.4 45.8 80 53.6 80 70.3C80 89.4 64.9 102 40.4 102C24.2 102 8.2 96.6 -3 84.5L9.1 70.3C18.4 79.7 29.6 84.8 41.8 84.8C53.5 84.8 60.4 80.1 60.4 72.9C60.4 65.7 54.9 62.8 37.4 58.5C14.7 53 2 46 2 28.3C2 10.1 17.2 -2 38.2 -2C54.5 -2 68.4 3.7 78.6 14Z"/>
+    </g>
+  </g>
+</svg>
