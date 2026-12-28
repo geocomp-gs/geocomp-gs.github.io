@@ -87,6 +87,50 @@ a:hover { text-decoration: underline; }
   width: auto; container-type: size; pointer-events: none;
 }
 .cover-overlay .cover-resources a { pointer-events: auto; }
+.research-switcher {
+  position: absolute; z-index: 3; top: clamp(14px, 2.4svh, 26px); left: 50%; transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: center; pointer-events: auto;
+}
+.research-toggle {
+  display: inline-flex; align-items: center; justify-content: center; gap: .34em;
+  padding: 3px 8px; border: 1px solid transparent; border-radius: 100px;
+  background: transparent; color: var(--cover-ink); cursor: pointer;
+  font: 500 clamp(17px, 1.35vw, 21px)/1.2 'DM Sans', system-ui, sans-serif;
+  letter-spacing: .01em; transition: background .18s ease, border-color .18s ease;
+}
+.research-toggle:is(:hover, :focus-visible),
+.research-switcher[data-open] .research-toggle { background: rgb(255 255 255 / 10%); border-color: rgb(255 255 255 / 16%); }
+.research-toggle:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.research-chevrons {
+  flex: none; width: .76em; height: .95em; overflow: visible; fill: none; stroke: currentColor; stroke-width: 2.4;
+  stroke-linecap: round; stroke-linejoin: round; pointer-events: none;
+  filter: drop-shadow(0 1px 2px rgb(0 0 0 / 55%)); transition: rotate .22s ease;
+}
+.research-switcher[data-open] .research-chevrons { rotate: 180deg; }
+.research-menu {
+  position: absolute; top: 100%; left: 50%; width: max-content; max-width: calc(100vw - 32px);
+  padding-top: 10px; transform: translate(-50%, -8px); opacity: 0; visibility: hidden; pointer-events: none;
+  transition: opacity .18s ease, transform .24s cubic-bezier(.22, .8, .25, 1), visibility .24s;
+}
+.research-switcher[data-open] .research-menu {
+  transform: translate(-50%, 0); opacity: 1; visibility: visible; pointer-events: auto;
+}
+.research-menu-panel {
+  min-width: 232px; max-width: calc(100vw - 32px); padding: 13px 18px 14px;
+  border: 1px solid rgb(255 255 255 / 12%); border-radius: 14px;
+  background: linear-gradient(180deg, rgb(255 255 255 / 5%) 0%, rgb(255 255 255 / 12%) 100%);
+  box-shadow: inset 0 10px 22px rgb(0 0 0 / 36%), inset 0 1px 1px rgb(0 0 0 / 18%), inset 0 -1px 0 rgb(255 255 255 / 16%);
+  -webkit-backdrop-filter: blur(18px) saturate(1.05) brightness(.86); backdrop-filter: blur(18px) saturate(1.05) brightness(.86);
+  color: var(--cover-ink); text-align: center; text-shadow: none;
+}
+.research-links { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.research-link { display: flex; align-items: center; justify-content: center; padding: 6px 10px; border-radius: 10px; transition: background .18s ease; }
+.research-link:is(:hover, :focus-visible) { background: rgb(255 255 255 / 9%); }
+.research-link:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.research-link img {
+  display: block; width: auto; height: clamp(32px, 3vw, 38px); max-width: 100%; object-fit: contain;
+  filter: drop-shadow(0 1px 4px rgb(0 0 0 / 40%));
+}
 .cover-scroll-row {
   flex: none; height: clamp(44px, 6.6svh, 62px); display: flex; align-items: center; justify-content: center;
   background: #000;
@@ -362,7 +406,7 @@ html[data-mobile-ui] .cover-spacer + .paper-page { visibility: visible !importan
 html[data-mobile-ui] .paper-masthead { display: none; }
 html[data-mobile-ui] .teaser { padding-top: 32px; }
 @media print {
-  .cover-scroll-row { display: none; }
+  .research-switcher, .cover-scroll-row { display: none; }
   .cover-curtain { position: relative; inset: auto; height: auto; animation: none; }
   .cover-spacer { display: none; }
   .paper-header { position: relative; height: auto; aspect-ratio: 16 / 9; display: block; animation: none; transform: none; filter: none; opacity: 1; }
@@ -372,4 +416,5 @@ html[data-mobile-ui] .teaser { padding-top: 32px; }
 @media (prefers-reduced-motion: reduce) {
   :root { scroll-behavior: auto; }
   .page-contents::before, .page-contents a > span { transition: none; }
+  .research-chevrons, .research-menu { transition: none; }
 }
