@@ -9,6 +9,37 @@ function updatePageWidth() {
 (window.visualViewport ?? window).addEventListener('resize', updatePageWidth);
 updatePageWidth();
 
+const coverCurtain = document.querySelector('.cover-curtain');
+const coverSpacer = document.querySelector('.cover-spacer');
+const scrollCoverSupported = CSS.supports?.('animation-timeline', 'scroll()') ?? false;
+const touchCoverDevice = matchMedia('(hover: none) and (pointer: coarse)');
+
+function updateCoverFallback() {
+  if (!coverCurtain) return;
+  const manual = !touchCoverDevice.matches && (reducedMotion.matches || !scrollCoverSupported);
+  pageRoot.classList.toggle('cover-manual', manual);
+  if (!manual) {
+    pageRoot.classList.remove('cover-open');
+    return;
+  }
+  const threshold = (coverSpacer?.offsetHeight ?? window.innerHeight) - 1;
+  pageRoot.classList.toggle('cover-open', window.scrollY >= threshold);
+}
+if (coverCurtain) {
+  window.addEventListener('scroll', updateCoverFallback, { passive: true });
+  window.addEventListener('resize', updateCoverFallback);
+  window.addEventListener('pageshow', updateCoverFallback);
+  reducedMotion.addEventListener('change', updateCoverFallback);
+  touchCoverDevice.addEventListener('change', updateCoverFallback);
+  updateCoverFallback();
+  document.querySelector('.cover-scroll')?.addEventListener('click', () => {
+    window.scrollTo({
+      top: coverSpacer?.offsetHeight ?? window.innerHeight,
+      behavior: reducedMotion.matches ? 'auto' : 'smooth'
+    });
+  });
+}
+
 function enableMousePan(scroller, canStart, afterPan) {
   let start;
   let dragged = false;

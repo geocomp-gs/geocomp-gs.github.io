@@ -4,15 +4,16 @@
   <meta charset="utf-8">
   <!-- Match --page-width in site.css so phones open with the whole page in view. -->
   <meta name="viewport" content="width=1016">
-  <meta name="color-scheme" content="light dark">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#000000">
   <meta name="description" content="GeoComp-GS improves novel-view rendering in LiDAR-augmented Gaussian splatting through geometry-aware compositing perturbations.">
   <title>GeoComp-GS: Generalizing Beyond Training Views in LiDAR-Augmented Gaussian Splatting via Geometry-Aware Compositing Perturbations</title>
   <link rel="icon" href="assets/images/geocomp-gs-symbol.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/site.css?v=553953b6">
+  <link rel="stylesheet" href="assets/site.css?v=36f78642">
   <script src="assets/contents.js?v=867bb912" defer></script>
   <script src="assets/comparison.js" defer></script>
-  <script src="assets/site.js?v=3f6aaa7f" defer></script>
+  <script src="assets/site.js?v=c3ee5329" defer></script>
   <script src="assets/clip-player.js?v=6a36ebee" defer></script>
 </head>
 <body id="top">
@@ -31,16 +32,61 @@
       <li><a href="#building-renderings"><span><small>V</small> NVS Experiment</span></a></li>
     </ol>
   </nav>
-  <main id="main" class="paper-page">
+  <div class="cover-curtain">
     <header class="paper-header">
-      <h1>
-        <picture>
-          <source media="screen and (prefers-reduced-motion: no-preference) and (scripting: enabled)" srcset="assets/images/geocomp-gs-animated.svg">
-          <img class="wordmark" src="assets/images/geocomp-gs.svg" width="896" height="172" alt="">
-        </picture>
-        <span class="paper-title">GeoComp-GS: Generalizing Beyond Training Views<br> in LiDAR-Augmented Gaussian Splatting<br> via Geometry-Aware Compositing Perturbations</span>
-      </h1>
-      <p class="authors"><!-- Anonymous authors --></p>
+      <div class="cover-visual">
+        <div class="cover-stage">
+          <figure class="cover-scene">
+            <img src="assets/images/cover.webp?v=40967557" width="2560" height="1440" fetchpriority="high" alt="Cyan frusta trace the training path through CBD 01. Two red cameras point to the boxed shop sign and car door. Each column compares the baseline above with our result below. COP sharpens the sign on the left. CCT removes background leakage through the door on the right.">
+          </figure>
+        </div>
+        <div class="cover-overlay">
+          <div class="cover-heading">
+            <picture>
+              <source media="screen and (prefers-reduced-motion: no-preference) and (scripting: enabled)" srcset="assets/images/geocomp-gs-animated.svg?v=6b55142b">
+              <img class="wordmark" src="assets/images/geocomp-gs.svg?v=f964ffcf" width="896" height="172" alt="">
+            </picture>
+            <span class="paper-title">GeoComp-GS: Generalizing Beyond Training Views<br> in LiDAR-Augmented Gaussian Splatting<br> via Geometry-Aware Compositing Perturbations</span>
+          </div>
+          <div class="cover-pair" aria-hidden="true">
+            <span>Without COP</span>
+            <svg class="cover-arrow" viewBox="0 0 32 20" preserveAspectRatio="none"><use href="assets/icons.svg#comparison-arrow"/></svg>
+            <strong>With COP</strong>
+          </div>
+          <div class="cover-pair" aria-hidden="true">
+            <span>Without CCT</span>
+            <svg class="cover-arrow" viewBox="0 0 32 20" preserveAspectRatio="none"><use href="assets/icons.svg#comparison-arrow"/></svg>
+            <strong>With CCT</strong>
+          </div>
+          <div class="cover-key">
+            <span><svg viewBox="-2 -2 48 38" aria-hidden="true"><path fill="none" stroke="#86ffff" stroke-width="3.2" d="M0 28 23 24 27 1 4 5ZM0 28 44 34 4 5M27 1 44 34 23 24"/></svg>Training views</span>
+            <span><svg viewBox="-3 -3 56 40" aria-hidden="true"><path fill="#ff9f9f" stroke="#080e15" stroke-width="4" d="M0 28V6l22 11Z"/><rect x="18" y="4" width="32" height="26" rx="3" fill="#ff9f9f" stroke="#080e15" stroke-width="4"/></svg>Novel views</span>
+          </div>
+          <nav class="resources cover-resources" aria-label="Project resources">
+            <a href="paper.html"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#paper"/></svg>Paper</a>
+            <a href="video.html"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#play"/></svg>Video</a>
+            <a href="repository.html"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#git"/></svg>GitHub</a>
+            <a href="dataset.html"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#data"/></svg>Dataset</a>
+          </nav>
+        </div>
+      </div>
+      <div class="cover-scroll-row">
+        <button type="button" class="cover-scroll">
+          <svg class="cover-scroll-chevrons" viewBox="0 0 24 28" aria-hidden="true"><path d="M5 6.5 12 13.5 19 6.5M5 15 12 22 19 15"/></svg>
+          <span>scroll down</span>
+        </button>
+      </div>
+    </header>
+  </div>
+  <div class="cover-spacer" aria-hidden="true"></div>
+
+  <main id="main" class="paper-page">
+    <header class="paper-masthead">
+      <picture>
+        <source media="screen and (prefers-reduced-motion: no-preference) and (scripting: enabled)" srcset="assets/images/geocomp-gs-animated.svg?v=6b55142b">
+        <img class="wordmark" src="assets/images/geocomp-gs.svg?v=f964ffcf" width="896" height="172" alt="">
+      </picture>
+      <h1>GeoComp-GS: Generalizing Beyond Training Views<br> in LiDAR-Augmented Gaussian Splatting<br> via Geometry-Aware Compositing Perturbations</h1>
       <nav class="resources" aria-label="Project resources">
         <a href="paper.html"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#paper"/></svg>Paper</a>
         <a href="video.html"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#play"/></svg>Video</a>
@@ -48,7 +94,6 @@
         <a href="dataset.html"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#data"/></svg>Dataset</a>
       </nav>
     </header>
-
     <section class="teaser" aria-labelledby="teaser-title">
       <h2 id="teaser-title"><span class="section-number">I.</span> Overview</h2>
       <p class="figure-caption section-intro">
@@ -66,7 +111,7 @@
         <figure class="reconstruction">
           <div class="scene-frame">
             <div class="scene-photo">
-              <img class="scene-image" src="assets/images/cbd-camera-poses.webp" width="1200" height="810" fetchpriority="high" alt="CBD 01 shopfront and parked car. Cyan camera frusta trace the training views. Two pink cameras point toward the shop sign and the car door marked in red.">
+              <img class="scene-image" src="assets/images/cbd-camera-poses.webp" width="1200" height="810" alt="CBD 01 shopfront and parked car. Cyan camera frusta trace the training views. Two pink cameras point toward the shop sign and the car door marked in red.">
               <span class="view-note novel-view">Novel view</span>
             </div>
           </div>

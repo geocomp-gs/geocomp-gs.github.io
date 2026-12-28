@@ -2,8 +2,7 @@
   <title id="title">GeoComp-GS</title>
   <desc id="desc">Three wings of the hummingbird move in depth. Five fixed ellipses on the C change size and overlap in turn. The frontmost is largest and the rearmost disappears.</desc>
   <style>
-    svg { color: #122D43; }
-    @media (prefers-color-scheme: dark) { svg { color: #F4FAFF; } }
+    svg { color: #fff; }
     @media screen and (prefers-reduced-motion: no-preference) {
       svg {
         --period: 3s;

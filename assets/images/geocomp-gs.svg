@@ -2,8 +2,7 @@
   <title id="title">GeoComp-GS</title>
   <desc id="desc">A hummingbird forms the opening G. Five overlapping ellipses and three smaller samples form the enlarged C.</desc>
   <style>
-    svg { color: #122D43; }
-    @media (prefers-color-scheme: dark) { svg { color: #F4FAFF; } }
+    svg { color: #fff; }
   </style>
   <defs>
     <linearGradient id="sun" x1="0.1" y1="0" x2="0.84" y2="0.8">
