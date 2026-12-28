@@ -12,11 +12,11 @@ updatePageWidth();
 const coverCurtain = document.querySelector('.cover-curtain');
 const coverSpacer = document.querySelector('.cover-spacer');
 const scrollCoverSupported = CSS.supports?.('animation-timeline', 'scroll()') ?? false;
-const touchCoverDevice = matchMedia('(hover: none) and (pointer: coarse)');
+const mobileUi = pageRoot.hasAttribute('data-mobile-ui');
 
 function updateCoverFallback() {
   if (!coverCurtain) return;
-  const manual = !touchCoverDevice.matches && (reducedMotion.matches || !scrollCoverSupported);
+  const manual = !mobileUi && (reducedMotion.matches || !scrollCoverSupported);
   pageRoot.classList.toggle('cover-manual', manual);
   if (!manual) {
     pageRoot.classList.remove('cover-open');
@@ -30,7 +30,6 @@ if (coverCurtain) {
   window.addEventListener('resize', updateCoverFallback);
   window.addEventListener('pageshow', updateCoverFallback);
   reducedMotion.addEventListener('change', updateCoverFallback);
-  touchCoverDevice.addEventListener('change', updateCoverFallback);
   updateCoverFallback();
   document.querySelector('.cover-scroll')?.addEventListener('click', () => {
     window.scrollTo({
