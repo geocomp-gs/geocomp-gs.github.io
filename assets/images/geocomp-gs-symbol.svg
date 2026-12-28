@@ -2,14 +2,8 @@
   <title id="title">GeoComp-GS</title>
   <desc id="desc">A hovering hummingbird within the G.</desc>
   <style>
-    svg { color: #122D43; }
-    @media (prefers-color-scheme: dark) {
-      svg { color: #F4FAFF; }
-    }
-    @media (max-width: 32px) {
-      .full { display: none; }
-      .compact { display: inline; }
-    }
+    svg { color: #000; }
+    @media (prefers-color-scheme: dark) { svg { color: #fff; } }
   </style>
   <defs>
     <linearGradient id="sun" x1="0.1" y1="0" x2="0.84" y2="0.8">
@@ -28,19 +22,10 @@
       <stop offset="1" stop-color="#2849B3"/>
     </linearGradient>
   </defs>
-  <g class="full">
-    <path fill="currentColor" d="M61 41C79 26 99 18 123 18C149 18 170 28 185 44L168 60L145 56C134 45 123 43 112 49C100 55 95 70 86 80Z"/>
-    <path fill="currentColor" d="M32 77C25 89 22 101 22 113C22 151 53 177 97 177C127 177 153 166 172 151L185 97H125L112 121H148L143 137C131 145 116 150 101 150C88 150 77 147 69 141C95 136 109 116 120 94C131 71 145 62 189 65C150 54 128 59 115 80C103 99 94 107 76 114C61 120 55 131 51 145C46 121 55 102 74 85Z"/>
-    <circle cx="125.3" cy="56.1" r="4.05" fill="currentColor"/>
-    <path fill="url(#sun)" d="M86 80C61 70 37 44 36 23C35 3 60 20 73 40C81 52 85 68 86 80Z"/>
-    <path fill="url(#sky)" opacity="0.92" d="M86 80C59 85 30 74 17 55C1 30 43 40 63 56Q78 69 86 80Z"/>
-    <path fill="url(#aqua)" d="M86 80C71 99 39 104 20 94C-2 82 21 70 45 70Q68 70 86 80Z"/>
-  </g>
-  <g class="compact" display="none">
-    <path fill="currentColor" d="M65 41C80 25 99 17 123 17C150 17 171 27 186 43L165 64C144 64 132 73 120 95C109 115 94 130 70 139C77 144 88 147 101 147C116 147 129 143 141 135L145 123H106L122 95H188L174 152C153 168 128 179 96 179C51 179 20 151 20 113C20 101 23 89 30 77L73 85C56 100 47 118 51 141C55 125 64 116 77 110C94 102 101 94 111 78C122 61 135 55 169 54L143 51C132 39 121 38 110 45C99 52 94 65 86 80Z"/>
-    <circle cx="124" cy="52" r="5.4" fill="currentColor"/>
-    <path fill="url(#sun)" d="M86 80C50 68 24 34 32 17C39 2 82 26 86 80Z"/>
-    <path fill="url(#sky)" d="M86 80C53 88 13 71 8 49C3 26 60 39 86 80Z"/>
-    <path fill="url(#aqua)" d="M86 80C63 108 6 105 5 85C4 66 51 63 86 80Z"/>
-  </g>
+  <path fill="currentColor" d="M61 41C79 26 99 18 123 18C149 18 170 28 185 44L168 60L145 56C134 45 123 43 112 49C100 55 95 70 86 80Z"/>
+  <path fill="currentColor" d="M32 77C25 89 22 101 22 113C22 151 53 177 97 177C127 177 153 166 172 151L185 97H125L112 121H148L143 137C131 145 116 150 101 150C88 150 77 147 69 141C95 136 109 116 120 94C131 71 145 62 189 65C150 54 128 59 115 80C103 99 94 107 76 114C61 120 55 131 51 145C46 121 55 102 74 85Z"/>
+  <circle cx="125.3" cy="56.1" r="4.05" fill="currentColor"/>
+  <path fill="url(#sun)" d="M86 80C61 70 37 44 36 23C35 3 60 20 73 40C81 52 85 68 86 80Z"/>
+  <path fill="url(#sky)" opacity="0.92" d="M86 80C59 85 30 74 17 55C1 30 43 40 63 56Q78 69 86 80Z"/>
+  <path fill="url(#aqua)" d="M86 80C71 99 39 104 20 94C-2 82 21 70 45 70Q68 70 86 80Z"/>
 </svg>
