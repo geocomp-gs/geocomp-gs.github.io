@@ -345,8 +345,21 @@ a:hover { text-decoration: underline; }
 .access-page { padding: 65px 0; text-align: center; }
 .access-page > p { margin: 12px 0 18px; }
 .film-page { min-width: 0; }
-.film-page .access-page { width: min(var(--page-width), calc(100% - 24px)); padding-block: clamp(12px, 5vw, 65px); }
-.film-page .clip-player { margin-bottom: 16px; }
+.film-page main {
+  display: flex; align-items: center; justify-content: center;
+  height: 100vh; height: 100dvh;
+}
+.film-page .clip-player {
+  width: min(100%, 100vh * 16 / 9); width: min(100%, 100dvh * 16 / 9);
+  border-radius: 0;
+}
+.film-back {
+  position: absolute; top: max(12px, env(safe-area-inset-top)); left: max(12px, env(safe-area-inset-left));
+  display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%;
+  color: white; background: rgb(18 23 27 / 82%);
+}
+.film-back .icon { transform: rotate(180deg); }
+.clip-player[data-playing] + .film-back:not(:focus-visible) { opacity: 0; pointer-events: none; }
 .film-page .clip-player > .icon {
   top: 85%; max-width: 11vw; max-height: 11vw; padding: min(12px, 2.8vw);
 }
